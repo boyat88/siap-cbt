@@ -34,7 +34,6 @@ const pageTitles: Record<string, { title: string; group: string }> = {
   '/laporan': { title: 'Laporan', group: 'Analitik' },
   '/cbt': { title: 'Ujian CBT', group: 'Ujian' },
   '/cbt/baru': { title: 'Buat Ujian', group: 'Ujian' },
-  '/cbt/cadangan': { title: 'Cadangan Soal CBT', group: 'Ujian' },
   '/tanda-tangan': { title: 'Tanda Tangan', group: 'Sistem' },
   '/pengaturan': { title: 'Pengaturan', group: 'Sistem' },
   '/profil': { title: 'Profil Saya', group: 'Akun' },

@@ -56,8 +56,6 @@ interface CbtContextValue {
   attempts: CbtAttempt[]
   upsertExam: (exam: CbtExam) => void
   deleteExam: (id: string) => void
-  /** Pulihkan banyak ujian dari file cadangan. Mengembalikan jumlah ujian yang benar-benar dipulihkan. */
-  restoreExams: (exams: CbtExam[]) => number
   upsertAttempt: (attempt: CbtAttempt, immediate?: boolean) => void
   deleteAttempt: (id: string) => void
   refreshNow: () => Promise<void>
@@ -189,21 +187,6 @@ export function CbtProvider({ children }: { children: ReactNode }) {
     void deleteCbtItem('exam', id)
   }, [])
 
-  const restoreExams = useCallback((exams: CbtExam[]) => {
-    const existing = new Map(storeRef.current.exams.map((exam) => [exam.id, exam]))
-    const toRestore = exams.filter((exam) => {
-      const current = existing.get(exam.id)
-      return !current || (exam.updatedAt ?? '') >= (current.updatedAt ?? '')
-    })
-    if (toRestore.length === 0) return 0
-
-    setStore((prev) => ({ ...prev, exams: mergeCbtExams(prev.exams, exams) }))
-    void pushCbtUpdates(toRestore, []).then((ok) => {
-      if (!ok) setSyncStatus('error')
-    })
-    return toRestore.length
-  }, [])
-
   const upsertAttempt = useCallback(
     (attempt: CbtAttempt, immediate = false) => {
       setStore((prev) => {
@@ -238,24 +221,13 @@ export function CbtProvider({ children }: { children: ReactNode }) {
       attempts: store.attempts,
       upsertExam,
       deleteExam,
-      restoreExams,
       upsertAttempt,
       deleteAttempt,
       refreshNow: syncCycle,
       syncStatus,
       lastSyncedAt,
     }),
-    [
-      store,
-      upsertExam,
-      deleteExam,
-      restoreExams,
-      upsertAttempt,
-      deleteAttempt,
-      syncCycle,
-      syncStatus,
-      lastSyncedAt,
-    ],
+    [store, upsertExam, deleteExam, upsertAttempt, deleteAttempt, syncCycle, syncStatus, lastSyncedAt],
   )
 
   return <CbtContext.Provider value={value}>{children}</CbtContext.Provider>
