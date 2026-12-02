@@ -2,6 +2,7 @@ import {
   BarChart3,
   ClipboardCheck,
   ClipboardList,
+  Download,
   FileBarChart2,
   GraduationCap,
   LayoutDashboard,
@@ -41,6 +42,13 @@ export const navGroups: NavGroup[] = [
     label: 'Ujian',
     items: [
       { to: '/cbt', label: 'Ujian CBT', icon: ClipboardList, accent: '#22d3ee' },
+      {
+        to: '/cbt/cadangan',
+        label: 'Cadangan Soal',
+        icon: Download,
+        accent: '#34d399',
+        roles: ['admin'],
+      },
     ],
   },
   {

@@ -32,6 +32,9 @@ const TandaTangan = lazy(() =>
 const Cbt = lazy(() => import('./pages/Cbt').then((m) => ({ default: m.Cbt })))
 const CbtEditor = lazy(() => import('./pages/CbtEditor').then((m) => ({ default: m.CbtEditor })))
 const CbtHasil = lazy(() => import('./pages/CbtHasil').then((m) => ({ default: m.CbtHasil })))
+const CbtCadangan = lazy(() =>
+  import('./pages/CbtCadangan').then((m) => ({ default: m.CbtCadangan })),
+)
 /** Halaman ujian siswa; tidak memerlukan login guru/administrator. */
 const Ujian = lazy(() => import('./pages/Ujian').then((m) => ({ default: m.Ujian })))
 
@@ -137,6 +140,14 @@ export default function App() {
                     element={
                       <AdminOnly>
                         <CbtHasil />
+                      </AdminOnly>
+                    }
+                  />
+                  <Route
+                    path="/cbt/cadangan"
+                    element={
+                      <AdminOnly>
+                        <CbtCadangan />
                       </AdminOnly>
                     }
                   />
